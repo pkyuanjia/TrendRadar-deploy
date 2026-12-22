@@ -99,6 +99,9 @@ platforms:
     - id: "zhihu"
       name: "知乎"
       expected_domain: "zhihu.com"
+    - id: "steam"
+      name: "Steam 热玩榜"
+      expected_domain: "steampowered.com"
 
 
 
@@ -271,12 +274,12 @@ display:
   # 调整顺序：剪切粘贴整行即可
   # 要显示某个区域，需同时：1. 在此列表中  2. 下方 regions 对应开关为 true
   region_order:
-    - new_items                           # 1️⃣ 新增热点区域
+    - standalone                          # 1️⃣ 独立展示区（原 RSS 新增更新所在位置）
     - hotlist                             # 2️⃣ 热榜区域（关键词匹配 / AI 智能筛选）
-    - rss                                 # 3️⃣ RSS 订阅区域
-    - web_search                          # 4️⃣ 联网搜索区域（按提示词主动搜全网）
-    - standalone                          # 5️⃣ 独立展示区
-    - ai_analysis                         # 6️⃣ AI 分析区域
+    - web_search                          # 3️⃣ 联网搜索区域（按提示词主动搜全网）
+    - ai_analysis                         # 4️⃣ AI 分析区域
+    - new_items                           # 5️⃣ 新增热点区域（含 RSS 新增更新，置底）
+    - rss                                 # 6️⃣ RSS 订阅更新区域（置底）
 
   # 推送区域开关（需配合上方 region_order 使用）
   regions:
@@ -292,7 +295,7 @@ display:
   # 独立展示区：将指定平台/RSS 完整展示，不受关键词过滤
   # 推送展示由 regions.standalone 控制，AI 分析由 ai_analysis.include_standalone 控制
   standalone:
-    platforms: ["baidu", "weibo", "douyin", "toutiao", "zhihu", "bilibili-hot-search"]     # 热榜平台 ID 列表（如 ["zhihu", "weibo"]）
+    platforms: ["baidu", "weibo", "douyin", "toutiao", "zhihu", "bilibili-hot-search", "steam"]     # 热榜平台 ID 列表（含游戏：Steam 热玩榜）
     rss_feeds: []                                # RSS 源 ID 列表（如 ["hacker-news"]）
     max_items: 20                                # 每个源最多展示条数（0=不限制）
 
